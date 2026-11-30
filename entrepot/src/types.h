@@ -6,10 +6,7 @@
 #include "file.h"
 #include "historique.h"
 
-/* ---------- Énumérés ----------
-   En C, les constantes d'énumérés partagent un seul espace de noms :
-   STANDARD ou EN_ATTENTE ne peuvent pas apparaître dans deux énumérés.
-   On les préfixe donc. */
+
 
 typedef enum {
     MUR, ETAGERE,
@@ -32,7 +29,7 @@ typedef enum {
     CMD_TERMINEE, CMD_EN_RETARD, CMD_REFUSEE
 } ETAT_COMMANDE;
 
-/* ---------- Structures ---------- */
+
 
 typedef struct { int x, y; } Position;
 
@@ -48,8 +45,8 @@ typedef struct {
 
 typedef struct {
     Produit *produit;
-    int quantite;      /* demandée */
-    int deposee;       /* déjà déposée à la station */
+    int quantite;    
+    int deposee;      
 } LigneCommande;
 
 typedef struct Station Station;
@@ -60,18 +57,18 @@ typedef struct {
     int tick_arrivee;
     PRIORITE priorite;
     int echeance;
-    Liste lignes;              /* Liste de LigneCommande* */
-    Station *station;          /* station de préparation affectée */
+    Liste lignes;            
+    Station *station;          
     ETAT_COMMANDE etat;
     int tick_fin;
 } Commande;
 
-/* Un arrêt de la tournée d'un robot : où il s'arrête et quoi prendre */
+
 typedef struct {
     Produit *produit;
     int quantite;
     Position case_prelevement;
-    int ordre;                 /* ordre de passage sur le circuit (clé du tri) */
+    int ordre;                 
 } Arret;
 
 struct Robot {
@@ -79,22 +76,22 @@ struct Robot {
     TYPE_ROBOT type;
     ETAT_ROBOT etat;
     Position pos;
-    double batterie;           /* en % */
-    double charge_kg;          /* charge actuelle */
-    Pile bac;                  /* Pile de Produit* */
-    Liste arrets;              /* liste triée d'Arret* */
-    Liste trajet;              /* Liste de Position*, cases retirées en tête */
+    double batterie;          
+    double charge_kg;         
+    Pile bac;                 
+    Liste arrets;             
+    Liste trajet;              
     int distance_totale;
-    Commande *commande;        /* commande en cours, NULL si aucune */
-    int ticks_restants;        /* ticks restants pour l'action en cours (prise, dépôt, lourd) */
+    Commande *commande;        
+    int ticks_restants;       
 };
 
 struct Station {
-    char id[8];                /* "P1", "C2"... */
-    TYPE_CASE type;            /* STATION_PREPARATION ou STATION_CHARGE */
+    char id[8];               
+    TYPE_CASE type;           
     Position pos;
-    Position acces;            /* case d'accès */
-    File file_attente;         /* File de Robot*, 3 au plus */
+    Position acces;            
+    File file_attente;         
     Robot *robot_present;
 };
 
@@ -110,14 +107,14 @@ typedef struct {
 
 typedef struct {
     int largeur, hauteur;
-    TYPE_CASE **carte;                 /* tableau 2D dynamique [y][x] */
-    Liste robots;                      /* Robot* */
-    Liste produits;                    /* Produit* (recherche par référence) */
-    Liste stations;                    /* Station* */
-    Liste commandes_a_venir;           /* Commande*, triée par tick d'arrivée */
-    Liste commandes_express;           /* Commande*, triée par échéance */
-    File  commandes_standard;          /* Commande* */
-    Liste commandes_terminees;         /* Commande* */
+    TYPE_CASE **carte;                
+    Liste robots;                      
+    Liste produits;                   
+    Liste stations;                   
+    Liste commandes_a_venir;         
+    Liste commandes_express;          
+    File  commandes_standard;         
+    Liste commandes_terminees;         
     Historique historique;
     int tick;
     Statistiques stats;
