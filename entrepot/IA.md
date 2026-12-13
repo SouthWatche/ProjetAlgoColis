@@ -1,10 +1,11 @@
 # Utilisation de l'IA
 
-> À compléter / corriger par l'équipe avant le rendu.
+Nous avons utilisé l'ia pour realiser certaines taches du projet ainsi que l'architecture de celui ci.
+
 
 ## Outils utilisés
 
-- Claude (Anthropic) : aide pour le niveau 2.
+- Claude : aide pour le niveau 2.
 
 ## Pour quelles parties
 
@@ -14,6 +15,7 @@
 - Corrections du niveau 1 : taille de l'identifiant des stations (`id[16]`, erreur de compilation en `-O2`),
   robots qui rentraient et sortaient d'une station de charge en boucle, file de commandes standard
   bloquée par une commande qu'aucun robot libre ne pouvait prendre.
+  module : `lecture.c`(comprehension)
 
 ## Erreurs rencontrées
 
