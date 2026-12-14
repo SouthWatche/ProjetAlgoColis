@@ -1,8 +1,8 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define DOSSIER_SCENARIO     "scenarios/reference"
-#define AFFICHAGE_ACTIVE     0
+#define DOSSIER_SCENARIO     "scenarios/02_petit"
+#define AFFICHAGE_ACTIVE     1
 #define GRAINE               42
 #define TICKS_MAX            50000
 #define DELAI_AFFICHAGE_MS   100
